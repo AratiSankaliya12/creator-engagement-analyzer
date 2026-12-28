@@ -3,7 +3,25 @@
 When a brand asks for "20 fitness creators, Hindi, 50K–300K subscribers, good engagement", someone usually checks profiles by hand.
 This project automates that first pass: it collects public creator data, calculates the numbers marketers actually look at, flags suspicious accounts, and answers a brief with a ranked shortlist and a reason for each pick.
 
-<!-- RESULTS -->
+## Results (snapshot, 28 Dec 2026)
+**145 Indian fitness creators** (10K+ subscribers) and **2,155 recent videos**, found from 360 channels across 8 searches. Full report: [report.md](report.md) · scored data: [data/creators_scored.csv](data/creators_scored.csv).
+
+- **Reach falls sharply with size:** micro creators (10K–100K) get a median **10.8%** of their subscriber count per video; mega creators (1M+) get **1.2%**. A big subscriber number doesn't mean a big audience for each video.
+- **Engagement does not:** median engagement is 2.1% for micro, 2.8% for mid and 3.0% for macro creators. The common belief that smaller creators always engage better didn't hold in this sample.
+- **Shorts engage slightly more** than long videos (2.5% vs 2.1% median).
+- **Almost half (69 of 145) have at least one red flag**: 36 low reach, 26 inactive for 60+ days, 17 one-hit channels, 4 hiding likes. That's the manual checking this tool saves.
+
+Example brief, "Hindi micro fitness creators, no red flags":
+```
+$ python shortlist.py --tier micro --language hindi --top 3
+ 1. Hindi Captain Workout  [micro, 33,700 subs, Hindi + English, muscle & gym, home workout]  score 83.9
+    4.8% engagement; median 41,392 views (123% of subs); 14.5 uploads/month
+ 2. Priya transformations  [micro, 22,700 subs, Hindi + English, diet & nutrition, weight loss]  score 81.7
+ 3. Coach Tara             [micro, 45,000 subs, Hindi + English, diet & nutrition, weight loss]  score 62.7
+```
+Reach above 100% is possible: Shorts are shown to many people who don't subscribe.
+This is a dated snapshot; re-run `collect.py` for fresh numbers.
+
 
 ## Pipeline
 | Step | File | What it does |

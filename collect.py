@@ -147,6 +147,9 @@ def get_videos(channels: pd.DataFrame) -> pd.DataFrame:
         data = call("videos", f"videos_{n}", part="snippet,statistics,contentDetails",
                     id=",".join(batch))
         for v in data.get("items", []):
+            # upcoming premieres / live streams have no duration or final stats yet
+            if v["snippet"].get("liveBroadcastContent", "none") != "none" or "duration" not in v["contentDetails"]:
+                continue
             stats = v["statistics"]
             rows.append({
                 "video_id": v["id"],
